@@ -1,0 +1,28 @@
+{
+  "name": "pc-assembly-simulator",
+  "version": "0.1.0",
+  "description": "Simulador 2D de ensamblaje y desensamblaje de computadoras con compatibilidad de componentes.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "lint": "echo \"Lint pendiente: configurar ESLint cuando el MVP este estable\""
+  },
+  "keywords": [
+    "simulador",
+    "computadoras",
+    "electron",
+    "phaser",
+    "hardware"
+  ],
+  "author": "Sebastian Rocha",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.7.7"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0",
+    "sql.js": "^1.14.1",
+    "systeminformation": "^5.23.8"
+  }
+}

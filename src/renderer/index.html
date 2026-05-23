@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PC Assembly Simulator</title>
+    <link rel="stylesheet" href="./styles/app.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="side-menu">
+        <div class="brand-block">
+          <span class="brand-mark">PC</span>
+          <div>
+            <strong>Assembly Simulator</strong>
+            <small>Proyecto de grado</small>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Menu principal">
+          <button class="nav-item active" data-view="simulator">Simulador</button>
+          <button class="nav-item" data-view="compatibility">Compatibilidad</button>
+          <button class="nav-item" data-view="my-pc">Mi PC</button>
+          <button class="nav-item" data-view="catalog">Catalogo</button>
+        </nav>
+
+        <section class="status-panel">
+          <span>Modo actual</span>
+          <strong>Ensamblaje guiado</strong>
+          <small>Primero se valida el nucleo jugable. Lo demas viene despues.</small>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Simulador 2D educativo</p>
+            <h1 id="view-title">Laboratorio de ensamblaje</h1>
+          </div>
+          <button id="reset-build" class="ghost-button">Reiniciar build</button>
+        </header>
+
+        <section id="simulator" class="view active">
+          <div class="sim-layout">
+            <section class="stage-panel">
+              <div id="game-root" class="game-root"></div>
+            </section>
+
+            <aside class="parts-panel">
+              <div class="panel-heading">
+                <span>Inventario</span>
+                <strong>Componentes</strong>
+              </div>
+              <div id="parts-list" class="parts-list"></div>
+              <div class="feedback-box" id="build-feedback">
+                Arrastra una pieza al gabinete para validar si encaja.
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="compatibility" class="view">
+          <div class="content-grid">
+            <article class="tool-panel">
+              <h2>Compatibilidad del build</h2>
+              <div id="compatibility-report" class="report-list"></div>
+            </article>
+            <article class="tool-panel">
+              <h2>Reglas activas</h2>
+              <p>Socket CPU, tipo de RAM, factor de forma, potencia estimada y ranuras disponibles.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="my-pc" class="view">
+          <article class="tool-panel">
+            <div class="panel-heading horizontal">
+              <div>
+                <span>Deteccion local</span>
+                <strong>Mi computadora</strong>
+              </div>
+              <button id="scan-hardware" class="primary-button">Escanear</button>
+            </div>
+            <div id="scan-progress" class="scan-progress" aria-live="polite"></div>
+            <div id="hardware-summary" class="hardware-dashboard"></div>
+          </article>
+        </section>
+
+        <section id="catalog" class="view">
+          <article class="tool-panel">
+            <h2>Catalogo inicial</h2>
+            <div id="catalog-list" class="catalog-list"></div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="../../node_modules/phaser/dist/phaser.min.js"></script>
+    <script type="module" src="./scripts/app.js"></script>
+  </body>
+</html>

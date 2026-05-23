@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="120" viewBox="0 0 360 120">
+  <rect width="360" height="120" rx="16" fill="#14263a"/>
+  <rect x="74" y="46" width="212" height="34" rx="6" fill="#3182ce" stroke="#90cdf4" stroke-width="3"/>
+  <rect x="92" y="54" width="40" height="18" rx="3" fill="#101820"/>
+  <rect x="148" y="54" width="54" height="18" rx="3" fill="#101820"/>
+  <rect x="244" y="54" width="22" height="18" rx="2" fill="#f6c85f"/>
+  <text x="180" y="35" text-anchor="middle" font-family="Arial" font-size="16" font-weight="700" fill="#eef5ff">NVMe 1TB</text>
+</svg>

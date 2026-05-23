@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="120" viewBox="0 0 360 120">
+  <rect width="360" height="120" rx="16" fill="#1f2937"/>
+  <rect x="96" y="28" width="168" height="64" rx="8" fill="#4a5568" stroke="#cbd5e1" stroke-width="3"/>
+  <circle cx="142" cy="60" r="24" fill="#101820" stroke="#eef5ff" stroke-width="3"/>
+  <path d="M142 42 L147 60 L142 78 L137 60 Z" fill="#6fb6ff"/>
+  <rect x="198" y="44" width="42" height="32" rx="4" fill="#101820"/>
+  <text x="180" y="108" text-anchor="middle" font-family="Arial" font-size="15" font-weight="700" fill="#eef5ff">650W GOLD</text>
+</svg>
