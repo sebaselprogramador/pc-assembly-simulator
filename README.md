@@ -1,48 +1,283 @@
 # PC Assembly Simulator
 
-App de escritorio para simular en 2D el ensamblaje y desensamblaje de computadoras, validar compatibilidad entre componentes reales y leer informacion basica del equipo del usuario.
+Aplicacion de escritorio para simular en 2D el ensamblaje y desensamblaje de computadoras, analizar compatibilidad entre componentes reales y detectar informacion basica del equipo del usuario.
 
-## Enfoque brutalmente realista
+Este proyecto esta pensado como proyecto de grado: debe demostrar simulacion, diagnostico, compatibilidad y una base tecnica defendible, no solo una interfaz bonita.
 
-La idea completa es grande. Si intentas construir un videojuego completo, una base de datos mundial de componentes, deteccion avanzada de hardware y un verificador tipo PCPartPicker al mismo tiempo, vas a dispersarte y entregar algo mediocre.
+## Funcionalidades actuales
 
-El MVP defendible para proyecto de grado es:
+- Simulador 2D de ensamblaje con piezas arrastrables.
+- Slots para motherboard, CPU, RAM, GPU, PSU y almacenamiento.
+- Validacion inicial de compatibilidad:
+  - socket de CPU
+  - tipo de RAM
+  - factor de forma
+  - potencia estimada de fuente
+- Catalogo local de componentes con imagenes.
+- Base de datos local SQLite usando `sql.js`.
+- Deteccion del equipo del usuario:
+  - CPU
+  - nucleos e hilos
+  - RAM
+  - sistema operativo
+  - GPU si esta disponible
+  - discos y espacio disponible
+- Monitoreo en tiempo real de CPU y RAM.
+- Graficas historicas simples para CPU y RAM.
+- Lectura rapida del estado del equipo.
 
-- Simulador 2D con gabinete, motherboard y slots interactivos.
-- Flujo guiado de ensamblaje y desensamblaje.
-- Catalogo inicial de componentes reales curado manualmente.
-- Motor de compatibilidad con reglas claras: socket, RAM, factor de forma, PSU y almacenamiento.
-- Deteccion local inicial: CPU, RAM, sistema operativo, GPU si esta disponible.
-- Menu tipo videojuego: iniciar simulacion, laboratorio de compatibilidad, mi PC, catalogo y progreso.
+## Tecnologias usadas
 
-## Stack
+| Tecnologia | Uso |
+| --- | --- |
+| Electron | Crear la app de escritorio |
+| JavaScript | Logica principal de la aplicacion |
+| HTML/CSS | Interfaz visual |
+| Phaser | Motor 2D del simulador |
+| sql.js | Base de datos SQLite local |
+| systeminformation | Deteccion de hardware del sistema |
+| Git | Control de versiones |
+| GitHub | Repositorio remoto del proyecto |
 
-- Electron: app de escritorio y acceso controlado al sistema.
-- Phaser: motor 2D para la escena de ensamblaje.
-- systeminformation: deteccion de hardware local.
-- JavaScript modular: suficiente para el MVP sin sobreingenieria.
+## Requisitos previos
 
-## Instalacion
+Antes de instalar el proyecto se necesita:
+
+- Windows 10/11, Linux o macOS
+- Node.js 20 o superior
+- npm
+- Git
+- Visual Studio Code recomendado
+
+Verificar instalaciones:
+
+```bash
+node -v
+npm -v
+git --version
+```
+
+En Windows, si PowerShell bloquea `npm`, usar:
+
+```bash
+npm.cmd -v
+```
+
+## Instalacion desde GitHub
+
+Clonar el repositorio:
+
+```bash
+git clone https://github.com/sebaselprogramador/pc-assembly-simulator.git
+```
+
+Entrar al proyecto:
+
+```bash
+cd pc-assembly-simulator
+```
+
+Instalar dependencias:
+
+```bash
+npm install
+```
+
+En Windows, si `npm` falla por politicas de PowerShell:
+
+```bash
+npm.cmd install
+```
+
+Ejecutar la app:
+
+```bash
+npm run dev
+```
+
+O en Windows:
+
+```bash
+npm.cmd run dev
+```
+
+## Scripts disponibles
+
+```bash
+npm run dev
+```
+
+Inicia la aplicacion de escritorio con Electron.
+
+```bash
+npm start
+```
+
+Ejecuta la app usando el mismo punto de entrada principal.
+
+```bash
+npm run lint
+```
+
+Actualmente es un placeholder. ESLint se configurara cuando el MVP este mas estable.
+
+## Estructura del proyecto
+
+```text
+pc-assembly-simulator/
+  docs/
+    scope.md
+  src/
+    main/
+      database.js
+      main.js
+    preload/
+      preload.js
+    renderer/
+      assets/
+        components/
+      scripts/
+        app.js
+        compatibility.js
+        components.js
+        game.js
+        ui.js
+      styles/
+        app.css
+      index.html
+  package.json
+  package-lock.json
+  README.md
+```
+
+## Carpetas importantes
+
+`src/main/`
+
+Contiene el proceso principal de Electron. Aqui se inicializa la ventana, se leen datos del sistema y se administra la base de datos local.
+
+`src/preload/`
+
+Expone funciones seguras desde Electron hacia la interfaz. Evita activar `nodeIntegration` en el frontend.
+
+`src/renderer/`
+
+Contiene la interfaz, el simulador 2D, el catalogo, el diagnostico del equipo y los estilos.
+
+`src/renderer/assets/components/`
+
+Imagenes locales de componentes usadas en el catalogo y el simulador.
+
+## Base de datos
+
+La app usa SQLite local mediante `sql.js`.
+
+La base se inicializa desde:
+
+```text
+src/main/database.js
+```
+
+Tabla principal:
+
+```text
+components
+```
+
+Campos principales:
+
+- `id`
+- `type`
+- `name`
+- `slot`
+- `brand`
+- `model`
+- `description`
+- `image`
+- `socket`
+- `ram_type`
+- `form_factor`
+- `storage_interface`
+- `watts`
+- `capacity_watts`
+
+La base persistente se guarda en el directorio de datos de usuario de Electron, no dentro del repositorio.
+
+## Problemas comunes
+
+### PowerShell bloquea npm
+
+Usar `npm.cmd`:
 
 ```bash
 npm.cmd install
 npm.cmd run dev
 ```
 
-Si PowerShell bloquea `npm`, usa `npm.cmd`.
+### VS Code muestra errores de Java
 
-## Estructura
+Este proyecto no usa Java. Si aparece un error de Java 17, viene de una extension de VS Code, no de la app.
 
-```text
-pc-assembly-simulator/
-  src/
-    main/           Proceso principal de Electron
-    preload/        Puente seguro entre Electron y la interfaz
-    renderer/       Menu, simulador 2D, catalogo y reglas
-  docs/
-    scope.md        Alcance academico y fases
+Solucion rapida:
+
+- desactivar la extension de Java en este workspace, o
+- instalar Java 17 si realmente se necesita para otros proyectos.
+
+### Electron no abre
+
+Reinstalar dependencias:
+
+```bash
+rm -rf node_modules
+npm install
 ```
 
-## Proxima prioridad
+En Windows, borrar `node_modules` manualmente si el comando no funciona y luego ejecutar:
 
-Primero se termina el nucleo jugable: arrastrar componentes al gabinete, validar si encajan y mostrar feedback. La deteccion real y el catalogo grande vienen despues. Ese orden importa.
+```bash
+npm.cmd install
+```
+
+## Alcance actual
+
+El proyecto esta en fase de prototipo funcional. Ya existe una base clara para:
+
+- simulacion 2D
+- deteccion del equipo
+- monitoreo en tiempo real
+- base de datos local
+- catalogo con componentes
+- reglas de compatibilidad
+
+Todavia falta:
+
+- formulario para agregar componentes desde la app
+- imagenes reales o assets finales de componentes
+- mas reglas de compatibilidad
+- modo desensamblaje completo
+- sistema de misiones o evaluacion
+- empaquetado final como instalador
+
+## Comandos rapidos
+
+```bash
+git clone https://github.com/sebaselprogramador/pc-assembly-simulator.git
+cd pc-assembly-simulator
+npm install
+npm run dev
+```
+
+En Windows:
+
+```bash
+git clone https://github.com/sebaselprogramador/pc-assembly-simulator.git
+cd pc-assembly-simulator
+npm.cmd install
+npm.cmd run dev
+```
+
+## Autor
+
+Sebastian Rocha
+
+Proyecto de grado enfocado en simulacion educativa de ensamblaje de computadoras.
